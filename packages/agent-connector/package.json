@@ -1,7 +1,7 @@
 {
   "name": "@nativeagents-org/agent-launcher",
   "version": "0.2.98",
-  "description": "Terminal-first local multi-agent runtime manager for OpenAgents",
+  "description": "Terminal-first local multi-agent runtime manager for NativeAgents",
   "main": "src/index.js",
   "bin": {
     "agn": "bin/agent-connector.js",
@@ -22,11 +22,11 @@
     "multi-agent",
     "terminal"
   ],
-  "author": "OpenAgents",
+  "author": "NativeAgents",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Akshatkasera/openagents",
+    "url": "https://github.com/Akshatkasera/nativeagents",
     "directory": "packages/agent-connector"
   },
   "engines": {

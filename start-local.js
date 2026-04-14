@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * OpenAgents - terminal-first local startup.
+ * NativeAgents - terminal-first local startup.
  *
  * Starts:
  * - Ollama (if needed)
@@ -20,7 +20,8 @@ const path = require('path');
 
 const ROOT = __dirname;
 const BACKEND_DIR = path.join(ROOT, 'workspace', 'backend');
-const CONFIG_DIR = path.join(ROOT, '.openagents');
+const LEGACY_CONFIG_DIR = path.join(ROOT, '.openagents');
+const CONFIG_DIR = path.join(ROOT, '.nativeagents');
 const CONNECTOR_BIN = path.join(ROOT, 'packages', 'agent-connector', 'bin', 'agent-connector.js');
 const BACKEND_PORT = process.env.BACKEND_PORT || 8000;
 const BACKEND = `http://127.0.0.1:${BACKEND_PORT}`;
@@ -61,6 +62,14 @@ const children = [];
 function log(tag, message) {
   const ts = new Date().toLocaleTimeString();
   console.log(`[${ts}] [${tag}] ${message}`);
+}
+
+function ensureConfigDir() {
+  if (!fs.existsSync(CONFIG_DIR) && fs.existsSync(LEGACY_CONFIG_DIR)) {
+    fs.cpSync(LEGACY_CONFIG_DIR, CONFIG_DIR, { recursive: true });
+    log('config', `migrated legacy config to ${CONFIG_DIR}`);
+  }
+  fs.mkdirSync(CONFIG_DIR, { recursive: true });
 }
 
 function httpJson(method, url, body, headers = {}) {
@@ -264,7 +273,7 @@ async function ensureWorkspace() {
   }
 
   const created = await httpJson('POST', `${BACKEND}/v1/workspaces`, {
-    name: 'OpenAgents Local',
+    name: 'NativeAgents Local',
     agent_name: 'reasoner',
     agent_type: 'local-logic',
   });
@@ -279,7 +288,7 @@ async function ensureWorkspace() {
 
 async function configureAgents(workspace) {
   const { AgentConnector } = require('./packages/agent-connector/src');
-  fs.mkdirSync(CONFIG_DIR, { recursive: true });
+  ensureConfigDir();
   const connector = new AgentConnector({ configDir: CONFIG_DIR, workspaceEndpoint: BACKEND });
 
   const pid = connector.getDaemonPid();
@@ -358,7 +367,7 @@ let shuttingDown = false;
 
 async function main() {
   console.log('');
-  console.log('OpenAgents');
+  console.log('NativeAgents');
   console.log('Terminal-first local multi-agent collaboration');
   console.log('');
 
@@ -369,7 +378,7 @@ async function main() {
   const agents = await waitForAgents(workspace);
 
   console.log('');
-  console.log('OpenAgents is running.');
+  console.log('NativeAgents is running.');
   console.log('');
   console.log(`Backend:   ${BACKEND}`);
   console.log(`Workspace: ${workspace.slug}`);
@@ -389,7 +398,7 @@ async function main() {
 function shutdown() {
   if (shuttingDown) return;
   shuttingDown = true;
-  console.log('\nShutting down OpenAgents...');
+  console.log('\nShutting down NativeAgents...');
   for (const child of children) {
     try {
       if (IS_WIN) {

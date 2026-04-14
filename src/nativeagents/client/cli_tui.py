@@ -1,4 +1,4 @@
-"""Interactive TUI dashboard for OpenAgents - `nativeagents` or `nativeagents setup`."""
+"""Interactive TUI dashboard for NativeAgents - `nativeagents` or `nativeagents setup`."""
 
 import asyncio
 import os
@@ -822,9 +822,9 @@ class ConfigureAgentScreen(Screen[bool]):
 
 
 class NativeAgentsTUI(App):
-    """Interactive OpenAgents dashboard."""
+    """Interactive NativeAgents dashboard."""
 
-    TITLE = "OpenAgents"
+    TITLE = "NativeAgents"
     SUB_TITLE = "Interactive Setup"
 
     CSS = """
@@ -990,7 +990,7 @@ class NativeAgentsTUI(App):
 
     def on_mount(self) -> None:
         from nativeagents import __version__
-        self.title = f"OpenAgents v{__version__}"
+        self.title = f"NativeAgents v{__version__}"
         table = self.query_one("#agent-table", DataTable)
         table.cursor_type = "row"
         table.add_columns("Name", "Type", "Status", "Workspace")

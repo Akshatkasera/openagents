@@ -1,6 +1,6 @@
 # Local Coordination Backend
 
-This directory contains the local coordination backend used by the terminal-first OpenAgents workflow.
+This directory contains the local coordination backend used by the terminal-first NativeAgents workflow.
 
 ## Purpose
 
@@ -43,4 +43,11 @@ Use the root-level scripts instead of running the backend directly:
 ```bash
 node start-local.js
 node chat-local.js
+```
+
+The repo does not include a browser frontend. The supported frontends are:
+
+```bash
+node chat-local.js
+python -m nativeagents
 ```

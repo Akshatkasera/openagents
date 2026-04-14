@@ -1,22 +1,22 @@
-# OpenAgents
+# NativeAgents
 
-OpenAgents is a terminal-first multi-agent system for running local LLMs on your own machine and making them collaborate through skill-specific roles.
+NativeAgents is a terminal-first multi-agent system for running local LLMs on your own machine and making them collaborate through role-specific skills.
 
-The default local stack uses:
+The default local team uses:
 
-- a reasoning agent for planning and decomposition
-- a review agent for critique and refinement
-- a coding agent for implementation-heavy tasks
+- `reasoner` for planning and decomposition
+- `reviewer` for critique and verification
+- `coder` for implementation-heavy work
 
-All three agents run against your local Ollama server and collaborate through a shared local backend. This repository is meant to be run from the terminal.
+This repository is meant to be run from the terminal. There is no browser or desktop app in the current repo. The available frontends are the terminal chat client and the Python TUI.
 
 ## What This Repository Contains
 
-- `packages/agent-connector/` - the Node.js agent runtime manager used to run local role-specialized agents
-- `src/nativeagents/` - the Python CLI and SDK modules
-- `workspace/backend/` - the local coordination backend used by the terminal workflow
-- `start-local.js` - boots the local backend and starts the default local agent team
-- `chat-local.js` - terminal chat client for talking to the local agent team
+- `packages/agent-connector/` - the Node.js runtime manager for local specialist agents
+- `src/nativeagents/` - the Python CLI, TUI, and SDK modules
+- `workspace/backend/` - the local coordination backend
+- `start-local.js` - boots the backend, configures the default workspace, and starts the local agents
+- `chat-local.js` - terminal chat frontend for workspaces and sessions
 
 ## Requirements
 
@@ -41,83 +41,155 @@ pip install -r requirements.txt
 cd ../..
 ```
 
-## Run OpenAgents
+## Quick Start
 
-Start the local coordination backend and the default specialist agents:
+Start the backend, create or reuse a local workspace, and launch the default local agents:
 
 ```bash
 node start-local.js
 ```
 
-Then open a second terminal and start the terminal chat client:
+Open a second terminal and launch the terminal chat frontend:
 
 ```bash
 node chat-local.js
 ```
 
-## Default Agent Roles
+You can also open the Python TUI frontend:
 
-- `reasoner` - best for decomposition, planning, and deciding the next step
-- `reviewer` - best for critique, validation, and alternative approaches
-- `coder` - best for implementation and code-heavy execution
+```bash
+python -m nativeagents
+```
 
-By default these roles use:
+## Start Components Separately
 
-- `llama3.2:1b` for reasoning
-- `gemma3:1b` for review
-- `qwen2.5-coder:1.5b` for coding
+Start only the backend:
 
-You can override the local models through environment variables:
+```bash
+cd workspace/backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Start only the local agent runtime:
+
+```bash
+node packages/agent-connector/bin/agent-connector.js --config .nativeagents up --foreground
+```
+
+Start the terminal frontends:
+
+```bash
+node chat-local.js
+python -m nativeagents
+```
+
+## Change Local LLMs
+
+You can swap the local models used by each specialist before starting the stack:
 
 ```bash
 $env:LOCAL_REASONER_MODEL="llama3.2:3b"
 $env:LOCAL_REVIEW_MODEL="gemma3:4b"
 $env:LOCAL_CODER_MODEL="qwen2.5-coder:3b"
+$env:LOCAL_LLM_BASE_URL="http://127.0.0.1:11434/v1"
 node start-local.js
 ```
 
-## Terminal Usage
+The default values are:
 
-Inside `chat-local.js`:
+- `reasoner` -> `llama3.2:1b`
+- `reviewer` -> `gemma3:1b`
+- `coder` -> `qwen2.5-coder:1.5b`
 
-- type a normal message to talk to the current channel
-- use `@reasoner`, `@reviewer`, or `@coder` to direct a message to a specific specialist
-- use `/agents` to list online agents
-- use `/channels` to list channels
-- use `/new <title>` to create a new channel
-- use `/switch <channel>` to change channels
-- use `/help` to show commands
-- use `/quit` to exit
+Per-agent env files are stored under `.nativeagents/env/*.env`, so you can also edit the saved local runtime configuration directly after the first startup.
 
-Example:
+## Workspaces, Agents, And Sessions
+
+Inside `chat-local.js` you can manage workspaces and create sessions with particular agents.
+
+List workspaces and online agents:
 
 ```text
-@reasoner break this task into steps for a local retrieval pipeline
+/workspaces
+/agents
+```
+
+Create a new workspace and assign the local specialists to it:
+
+```text
+/workspace create "Research Lab" --agents reasoner,reviewer,coder --master reasoner
+```
+
+Switch to an existing workspace and assign only selected agents to it:
+
+```text
+/workspace use nativeagents-local --agents reasoner,coder
+```
+
+Assign the current workspace to specific local agents:
+
+```text
+/assign reasoner,reviewer
+```
+
+Create a session that only loads the agents you want in that thread:
+
+```text
+/new "Retriever Build" --agents reasoner,coder --master coder
+/new "Review Pass" --agents reviewer --master reviewer
+```
+
+Inspect the current session:
+
+```text
+/session
+```
+
+Direct messages to a specific specialist in any session:
+
+```text
+@reasoner break this task into steps for a retrieval pipeline
 @reviewer critique the plan and highlight risks
 @coder implement the parser after the plan is stable
 ```
 
-## Useful Commands
+## Terminal Commands
+
+The terminal client supports:
+
+- `/help`
+- `/agents`
+- `/workspaces`
+- `/workspace create <name> --agents <a,b,c> --master <agent>`
+- `/workspace use <name|slug|index> --agents <a,b,c>`
+- `/assign <a,b,c>`
+- `/channels`
+- `/new <title> --agents <a,b,c> --master <agent>`
+- `/session`
+- `/switch <channel>`
+- `/quit`
+
+## Useful Runtime Commands
 
 ```bash
 # Show configured local agents
-node packages/agent-connector/bin/agent-connector.js --config .openagents status
+node packages/agent-connector/bin/agent-connector.js --config .nativeagents status
+
+# List configured workspaces
+node packages/agent-connector/bin/agent-connector.js --config .nativeagents workspace list
 
 # Stop the local agent daemon
-node packages/agent-connector/bin/agent-connector.js --config .openagents down
-
-# Start the Python CLI TUI
-python -m nativeagents
+node packages/agent-connector/bin/agent-connector.js --config .nativeagents down
 ```
 
 ## Project Direction
 
-OpenAgents is focused on local-first multi-agent collaboration:
+NativeAgents is focused on local-first multi-agent collaboration:
 
 - local LLMs instead of hosted model dependencies
 - role-specialized agents instead of one generic assistant
 - terminal workflows only
-- plain text documentation instead of marketing-heavy media
+- plain text documentation instead of media-heavy product packaging
 
 ## License
 

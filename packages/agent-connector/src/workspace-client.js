@@ -231,11 +231,19 @@ class WorkspaceClient {
         sessionId: result.name || channelName,
         title: result.title || channelName,
         titleManuallySet: result.titleManuallySet || false,
+        masterAgent: result.masterAgent || null,
+        participants: result.participants || [],
         resumeFrom: result.resumeFrom || null,
         status: result.status || 'active',
       };
     } catch {
-      return { sessionId: channelName, title: channelName, status: 'active' };
+      return {
+        sessionId: channelName,
+        title: channelName,
+        masterAgent: null,
+        participants: [],
+        status: 'active',
+      };
     }
   }
 

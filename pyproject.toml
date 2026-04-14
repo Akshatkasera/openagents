@@ -8,7 +8,7 @@ version = "0.9.3.post19"
 description = "Terminal-first multi-agent local LLM orchestration with role-specialized agents"
 readme = "README.md"
 authors = [
-    {name = "OpenAgents", email = "kaseraakshat07@gmail.com"}
+    {name = "NativeAgents", email = "kaseraakshat07@gmail.com"}
 ]
 license = {text = "Apache-2.0"}
 classifiers = [
@@ -118,10 +118,10 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/Akshatkasera/openagents"
-Documentation = "https://github.com/Akshatkasera/openagents#readme"
-Repository = "https://github.com/Akshatkasera/openagents"
-Issues = "https://github.com/Akshatkasera/openagents/issues"
+Homepage = "https://github.com/Akshatkasera/nativeagents"
+Documentation = "https://github.com/Akshatkasera/nativeagents#readme"
+Repository = "https://github.com/Akshatkasera/nativeagents"
+Issues = "https://github.com/Akshatkasera/nativeagents/issues"
 
 [project.scripts]
 nativeagents = "nativeagents.cli:cli_main"

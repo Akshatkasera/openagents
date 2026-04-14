@@ -32,7 +32,7 @@ app.add_typer(connect_legacy_app, name="connect-legacy")
 def connect_claude(
     api_key: str = typer.Option(
         None, "--api-key", envvar="OA_API_KEY",
-        help="OpenAgents API key (oa-xxxxx)",
+        help="NativeAgents API key (oa-xxxxx)",
     ),
     name: Optional[str] = typer.Option(
         None, "--name",
@@ -68,7 +68,7 @@ def connect_claude(
         False, "--save", help="Save this connection to daemon config (~/.nativeagents/daemon.yaml)",
     ),
 ):
-    """Connect Claude Code to an OpenAgents workspace."""
+    """Connect Claude Code to a NativeAgents workspace."""
     import asyncio
     from nativeagents.client.workspace_client import (
         WorkspaceClient, get_identity, save_identity,
@@ -298,7 +298,7 @@ def connect_claude(
 def connect_openclaw(
     api_key: str = typer.Option(
         None, "--api-key", envvar="OA_API_KEY",
-        help="OpenAgents API key (oa-xxxxx)",
+        help="NativeAgents API key (oa-xxxxx)",
     ),
     name: Optional[str] = typer.Option(
         None, "--name",
@@ -346,7 +346,7 @@ def connect_openclaw(
         False, "--save", help="Save this connection to daemon config (~/.nativeagents/daemon.yaml)",
     ),
 ):
-    """Connect OpenClaw to an OpenAgents workspace."""
+    """Connect OpenClaw to a NativeAgents workspace."""
     import asyncio
     from nativeagents.client.workspace_client import (
         WorkspaceClient, get_identity, save_identity,
@@ -575,7 +575,7 @@ def connect_openclaw(
 def connect_codex(
     api_key: str = typer.Option(
         None, "--api-key", envvar="OA_API_KEY",
-        help="OpenAgents API key (oa-xxxxx)",
+        help="NativeAgents API key (oa-xxxxx)",
     ),
     name: Optional[str] = typer.Option(
         None, "--name",
@@ -599,7 +599,7 @@ def connect_codex(
         False, "--save", help="Save this connection to daemon config (~/.nativeagents/daemon.yaml)",
     ),
 ):
-    """Connect OpenAI Codex CLI to an OpenAgents workspace."""
+    """Connect OpenAI Codex CLI to a NativeAgents workspace."""
     import asyncio
     from nativeagents.client.workspace_client import (
         WorkspaceClient, get_identity, save_identity,
@@ -825,11 +825,11 @@ def join_cmd(
 @app.command(name="login", rich_help_panel="Workspace")
 def login_cmd(
     api_key: str = typer.Option(
-        ..., "--api-key", prompt="Enter your OpenAgents API key",
-        help="Your OpenAgents API key (oa-xxxxx)",
+        ..., "--api-key", prompt="Enter your NativeAgents API key",
+        help="Your NativeAgents API key (oa-xxxxx)",
     ),
 ):
-    """Store your OpenAgents API key for CLI use."""
+    """Store your NativeAgents API key for CLI use."""
     from nativeagents.client.workspace_client import _load_identities, _save_identities
 
     if not api_key.startswith("oa"):
@@ -894,7 +894,7 @@ def mcp_server_cmd(
         False, "--disable-browser", help="Disable shared browser tools",
     ),
 ):
-    """Run the OpenAgents workspace MCP server (stdio transport)."""
+    """Run the NativeAgents workspace MCP server (stdio transport)."""
     import asyncio
     import os
     from nativeagents.mcp_server import run_mcp_server

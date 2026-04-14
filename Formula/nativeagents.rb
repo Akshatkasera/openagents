@@ -1,13 +1,13 @@
-# Homebrew formula for OpenAgents CLI
-# Install: brew install openagents-org/tap/openagents
-# Or:      brew tap openagents-org/tap && brew install openagents
+# Homebrew formula for NativeAgents CLI
+# Install: brew install nativeagents-org/tap/nativeagents
+# Or:      brew tap nativeagents-org/tap && brew install nativeagents
 
-class Openagents < Formula
+class Nativeagents < Formula
   include Language::Python::Virtualenv
 
   desc "AI agent orchestration CLI — start, connect, and manage AI agents"
-  homepage "https://openagents.org"
-  url "https://files.pythonhosted.org/packages/source/o/openagents/openagents-0.8.6.tar.gz"
+  homepage "https://github.com/Akshatkasera/nativeagents"
+  url "https://files.pythonhosted.org/packages/source/n/nativeagents/nativeagents-0.8.6.tar.gz"
   sha256 "PLACEHOLDER"  # Update with actual sha256 after PyPI release
   license "Apache-2.0"
 
@@ -54,6 +54,6 @@ class Openagents < Formula
   end
 
   test do
-    assert_match "openagents", shell_output("#{bin}/openagents version 2>&1")
+    assert_match "nativeagents", shell_output("#{bin}/nativeagents version 2>&1")
   end
 end

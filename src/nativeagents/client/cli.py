@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenAgents CLI.
+NativeAgents CLI.
 
 This CLI is now focused on terminal-first local and networked multi-agent
 workflows. Commands are organized into domain modules:
@@ -51,7 +51,7 @@ def version():
 
         console.print(
             Panel.fit(
-                f"[bold blue]OpenAgents[/bold blue] [green]v{__version__}[/green]\n"
+                f"[bold blue]NativeAgents[/bold blue] [green]v{__version__}[/green]\n"
                 "Terminal-first local multi-agent collaboration",
                 border_style="blue",
             )
@@ -66,7 +66,7 @@ def show_examples():
     examples_text = """
 [bold blue]Common Usage Examples:[/bold blue]
 
-[bold green]1. Start the local OpenAgents stack:[/bold green]
+[bold green]1. Start the local NativeAgents stack:[/bold green]
    [code]node start-local.js[/code]
 
 [bold green]2. Open the terminal chat client:[/bold green]
@@ -82,12 +82,12 @@ def show_examples():
    [code]nativeagents init my_workspace[/code]
 
 [bold cyan]Repository:[/bold cyan]
-   [link]https://github.com/Akshatkasera/openagents[/link]
+   [link]https://github.com/Akshatkasera/nativeagents[/link]
 """
     console.print(
         Panel(
             examples_text,
-            title="[bold blue]OpenAgents Examples[/bold blue]",
+            title="[bold blue]NativeAgents Examples[/bold blue]",
             border_style="blue",
             expand=False,
         )
@@ -99,7 +99,7 @@ def init_workspace_cmd(
     path: Optional[str] = typer.Argument(None, help="Workspace directory path"),
     force: bool = typer.Option(False, "--force", "-f", help="Overwrite existing workspace"),
 ):
-    """Initialize a new OpenAgents workspace."""
+    """Initialize a new NativeAgents workspace."""
     workspace_path = Path(path) if path else get_default_workspace_path()
 
     if workspace_path.exists() and not force:
@@ -189,7 +189,7 @@ def main(
     no_banner: bool = typer.Option(False, "--no-banner", help="Don't show the startup banner"),
 ):
     """
-    [bold blue]OpenAgents[/bold blue] - terminal-first multi-agent workflows.
+    [bold blue]NativeAgents[/bold blue] - terminal-first multi-agent workflows.
     """
     setup_logging(log_level, verbose)
 
@@ -209,7 +209,7 @@ def _show_agent_scan():
     from nativeagents.client.daemon_config import load_config, read_status
     from nativeagents.client.plugin_registry import registry
 
-    console.print("\n[bold blue]OpenAgents[/bold blue] - scanning for agents...\n")
+    console.print("\n[bold blue]NativeAgents[/bold blue] - scanning for agents...\n")
 
     scan = registry.scan_agents()
 
