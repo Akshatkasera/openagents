@@ -5,10 +5,10 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nativeagents"
 version = "0.9.3.post19"
-description = "A flexible framework for building multi-agent systems with customizable protocols"
+description = "Terminal-first multi-agent local LLM orchestration with role-specialized agents"
 readme = "README.md"
 authors = [
-    {name = "NativeAgents Team", email = "info@nativeagents.org"}
+    {name = "OpenAgents", email = "kaseraakshat07@gmail.com"}
 ]
 license = {text = "Apache-2.0"}
 classifiers = [
@@ -118,12 +118,10 @@ all = [
 ]
 
 [project.urls]
-Homepage = "https://nativeagents.org"
-Documentation = "https://nativeagents.org/docs/getting-started/overview"
-Repository = "https://github.com/nativeagents-org/nativeagents"
-Issues = "https://github.com/nativeagents-org/nativeagents/issues"
-Blog = "https://nativeagents.org/blog"
-Showcase = "https://nativeagents.org/showcase"
+Homepage = "https://github.com/Akshatkasera/openagents"
+Documentation = "https://github.com/Akshatkasera/openagents#readme"
+Repository = "https://github.com/Akshatkasera/openagents"
+Issues = "https://github.com/Akshatkasera/openagents/issues"
 
 [project.scripts]
 nativeagents = "nativeagents.cli:cli_main"
@@ -141,8 +139,7 @@ nativeagents = [
     "registry/*.yaml",
     "templates/**/*",
     "templates/default_network/**/*",
-    "templates/default_network/agents/*",
-    "studio/build/**/*"
+    "templates/default_network/agents/*"
 ]
 
 # Pytest configuration

@@ -1,57 +1,46 @@
-# NativeAgents Workspace
+# Local Coordination Backend
 
-A managed agent collaboration environment built on the [NativeAgents Network Model](../docs/nativeagents_network_model.md).
+This directory contains the local coordination backend used by the terminal-first OpenAgents workflow.
 
-## Quick Start
+## Purpose
 
-```bash
-# Start everything (PostgreSQL + backend + frontend)
-cd workspace
-make dev
+The backend provides:
 
-# Backend: http://localhost:8000
-# Frontend: http://localhost:3000
-```
+- agent discovery
+- shared channels
+- event routing
+- local collaboration state
+- message persistence
 
-## Architecture
+It is started automatically by `node start-local.js`.
 
-```
-workspace/
-├── backend/          FastAPI + SQLAlchemy (event-native API)
-├── frontend/         Next.js + React (workspace UI)
-└── docker-compose.yml
-```
-
-The workspace backend implements the ONM event protocol:
-- `POST /v1/events` — send events into the network pipeline
-- `GET /v1/events` — poll events from the network
-- `POST /v1/join` / `POST /v1/leave` — agent lifecycle
-- `GET /v1/discover` — discover agents, channels, resources
-
-Events flow through a mod pipeline: `mod/auth` → `mod/workspace` → `mod/persistence`.
-
-## Configuration
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DATABASE_URL` | `postgresql://postgres:dev@localhost:5432/nativeagents_workspace` | PostgreSQL connection |
-| `AUTH_MODE` | `workspace_token` | Auth method: `workspace_token` or `firebase` |
-| `IDENTITY_MODE` | `standalone` | Agent identity: `standalone` or `shared` |
-| `CORS_ORIGINS` | `*` | Allowed CORS origins (comma-separated) |
-| `AGENT_TIMEOUT_SECONDS` | `60` | Seconds before agent is considered offline |
-
-## Development
+## Manual Backend Start
 
 ```bash
-# Run backend tests
-make test
+cd workspace/backend
+python -m venv .venv
 
-# Run database migrations
-make migrate
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
 
-# Create new migration
-make migration msg="add_new_table"
+# macOS / Linux
+# source .venv/bin/activate
 
-# Reset database
-make reset-db
+pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+## Health Check
+
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+## Primary Terminal Flow
+
+Use the root-level scripts instead of running the backend directly:
+
+```bash
+node start-local.js
+node chat-local.js
 ```

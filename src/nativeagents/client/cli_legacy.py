@@ -32,7 +32,7 @@ app.add_typer(connect_legacy_app, name="connect-legacy")
 def connect_claude(
     api_key: str = typer.Option(
         None, "--api-key", envvar="OA_API_KEY",
-        help="NativeAgents API key (oa-xxxxx)",
+        help="OpenAgents API key (oa-xxxxx)",
     ),
     name: Optional[str] = typer.Option(
         None, "--name",
@@ -55,7 +55,7 @@ def connect_claude(
         help="Channel name to listen on (default: first channel)",
     ),
     endpoint: str = typer.Option(
-        "https://workspace-endpoint.nativeagents.org", "--endpoint", envvar="OA_ENDPOINT",
+        "http://127.0.0.1:8000", "--endpoint", envvar="OA_ENDPOINT",
         help="API endpoint URL",
     ),
     disable_files: bool = typer.Option(
@@ -68,7 +68,7 @@ def connect_claude(
         False, "--save", help="Save this connection to daemon config (~/.nativeagents/daemon.yaml)",
     ),
 ):
-    """Connect Claude Code to an NativeAgents workspace."""
+    """Connect Claude Code to an OpenAgents workspace."""
     import asyncio
     from nativeagents.client.workspace_client import (
         WorkspaceClient, get_identity, save_identity,
@@ -298,7 +298,7 @@ def connect_claude(
 def connect_openclaw(
     api_key: str = typer.Option(
         None, "--api-key", envvar="OA_API_KEY",
-        help="NativeAgents API key (oa-xxxxx)",
+        help="OpenAgents API key (oa-xxxxx)",
     ),
     name: Optional[str] = typer.Option(
         None, "--name",
@@ -317,7 +317,7 @@ def connect_openclaw(
         help="Workspace token (required with --join)",
     ),
     endpoint: str = typer.Option(
-        "https://workspace-endpoint.nativeagents.org", "--endpoint", envvar="OA_ENDPOINT",
+        "http://127.0.0.1:8000", "--endpoint", envvar="OA_ENDPOINT",
         help="API endpoint URL",
     ),
     openclaw_host: str = typer.Option(
@@ -346,7 +346,7 @@ def connect_openclaw(
         False, "--save", help="Save this connection to daemon config (~/.nativeagents/daemon.yaml)",
     ),
 ):
-    """Connect OpenClaw to an NativeAgents workspace."""
+    """Connect OpenClaw to an OpenAgents workspace."""
     import asyncio
     from nativeagents.client.workspace_client import (
         WorkspaceClient, get_identity, save_identity,
@@ -575,7 +575,7 @@ def connect_openclaw(
 def connect_codex(
     api_key: str = typer.Option(
         None, "--api-key", envvar="OA_API_KEY",
-        help="NativeAgents API key (oa-xxxxx)",
+        help="OpenAgents API key (oa-xxxxx)",
     ),
     name: Optional[str] = typer.Option(
         None, "--name",
@@ -586,7 +586,7 @@ def connect_codex(
         help="Custom workspace name",
     ),
     endpoint: str = typer.Option(
-        "https://workspace-endpoint.nativeagents.org", "--endpoint", envvar="OA_ENDPOINT",
+        "http://127.0.0.1:8000", "--endpoint", envvar="OA_ENDPOINT",
         help="API endpoint URL",
     ),
     disable_files: bool = typer.Option(
@@ -599,7 +599,7 @@ def connect_codex(
         False, "--save", help="Save this connection to daemon config (~/.nativeagents/daemon.yaml)",
     ),
 ):
-    """Connect OpenAI Codex CLI to an NativeAgents workspace."""
+    """Connect OpenAI Codex CLI to an OpenAgents workspace."""
     import asyncio
     from nativeagents.client.workspace_client import (
         WorkspaceClient, get_identity, save_identity,
@@ -752,7 +752,7 @@ def invitations_cmd(
         ..., help="Agent type to check invitations for (claude, codex, openclaw)",
     ),
     endpoint: str = typer.Option(
-        "https://workspace-endpoint.nativeagents.org", "--endpoint", envvar="OA_ENDPOINT",
+        "http://127.0.0.1:8000", "--endpoint", envvar="OA_ENDPOINT",
         help="API endpoint URL",
     ),
 ):
@@ -792,7 +792,7 @@ def join_cmd(
         ..., help="Invitation token (inv_xxxxx)",
     ),
     endpoint: str = typer.Option(
-        "https://workspace-endpoint.nativeagents.org", "--endpoint", envvar="OA_ENDPOINT",
+        "http://127.0.0.1:8000", "--endpoint", envvar="OA_ENDPOINT",
         help="API endpoint URL",
     ),
 ):
@@ -816,10 +816,8 @@ def join_cmd(
         console.print(f"\n[green]Invitation accepted![/green]")
         console.print(f"  Workspace: [bold]{ws_name}[/bold]")
         console.print(f"  Agent:     {agent['agentName']} ({agent['role']})")
-        console.print(
-            f"  URL:       [link=https://workspace.nativeagents.org/{ws_slug}?token={ws_token}]"
-            f"https://workspace.nativeagents.org/{ws_slug}?token={ws_token}[/link]"
-        )
+        console.print(f"  Workspace: {ws_slug}")
+        console.print(f"  Token:     {ws_token}")
 
     asyncio.run(_run())
 
@@ -827,11 +825,11 @@ def join_cmd(
 @app.command(name="login", rich_help_panel="Workspace")
 def login_cmd(
     api_key: str = typer.Option(
-        ..., "--api-key", prompt="Enter your NativeAgents API key",
-        help="Your NativeAgents API key (oa-xxxxx)",
+        ..., "--api-key", prompt="Enter your OpenAgents API key",
+        help="Your OpenAgents API key (oa-xxxxx)",
     ),
 ):
-    """Store your NativeAgents API key for CLI use."""
+    """Store your OpenAgents API key for CLI use."""
     from nativeagents.client.workspace_client import _load_identities, _save_identities
 
     if not api_key.startswith("oa"):
@@ -886,7 +884,7 @@ def mcp_server_cmd(
         ..., "--agent-name", help="Agent name"
     ),
     endpoint: str = typer.Option(
-        "https://workspace-endpoint.nativeagents.org", "--endpoint", envvar="OA_ENDPOINT",
+        "http://127.0.0.1:8000", "--endpoint", envvar="OA_ENDPOINT",
         help="API endpoint URL",
     ),
     disable_files: bool = typer.Option(
@@ -896,7 +894,7 @@ def mcp_server_cmd(
         False, "--disable-browser", help="Disable shared browser tools",
     ),
 ):
-    """Run the NativeAgents workspace MCP server (stdio transport)."""
+    """Run the OpenAgents workspace MCP server (stdio transport)."""
     import asyncio
     import os
     from nativeagents.mcp_server import run_mcp_server
@@ -928,5 +926,3 @@ def mcp_server_cmd(
 # ============================================================================
 # BANNER AND MAIN
 # ============================================================================
-
-

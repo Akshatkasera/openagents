@@ -176,6 +176,7 @@ cython_debug/
 
 .cursor/
 .claude/
+.openagents/
 
 temp
 nativeagents_workspace/

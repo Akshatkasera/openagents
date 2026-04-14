@@ -1,133 +1,97 @@
 #!/usr/bin/env python3
 """
-NativeAgents CLI — orchestrator module.
+OpenAgents CLI.
 
-This is the main CLI entry point. Commands are organized into domain modules:
-- cli_helpers.py  — shared utility functions (logging, workspace, studio, ports)
-- cli_network.py  — network start/init/list/interact/publish
-- cli_agent.py    — agent start/list, agents start/list (bulk)
-- cli_identity.py — certs generate/verify, agentid commands
-- cli_daemon.py   — daemon lifecycle (up/down/status/start/stop/connect) + workspace
-- cli_packages.py — install/search/update/runtimes/autostart/remove
-- cli_legacy.py   — connect-legacy adapters + account commands
-- cli_shared.py   — shared state (app, console, constants)
+This CLI is now focused on terminal-first local and networked multi-agent
+workflows. Commands are organized into domain modules:
+- cli_helpers.py  - shared utility functions
+- cli_network.py  - network start/init/list/interact/publish
+- cli_agent.py    - agent start/list, agents start/list
+- cli_identity.py - certs generate/verify, agentid commands
+- cli_daemon.py   - daemon lifecycle and workspace connectivity
+- cli_packages.py - install/search/update/runtimes/autostart/remove
+- cli_legacy.py   - legacy compatibility commands
+- cli_shared.py   - shared state
 """
 
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Optional
 
 import typer
+from rich import box
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 from rich.table import Table
-from rich import box
 
-# -- Shared state (re-export for backward compatibility) ----------------------
 from nativeagents.client.cli_shared import app, console
 
-VERBOSE_MODE = False  # mutable global, updated by verbose_callback
+VERBOSE_MODE = False
 
-# -- Helpers (re-export the two names that other modules import) --------------
 from nativeagents.client.cli_helpers import (  # noqa: F401
     configure_workspace_logging,
     get_default_workspace_path,
     initialize_workspace,
     setup_logging,
-    studio_command,
 )
 
-# -- Import command modules (registration happens at import time) -------------
-import nativeagents.client.cli_network   # noqa: F401  — network_app
-import nativeagents.client.cli_agent     # noqa: F401  — agent_app, agents_app
-import nativeagents.client.cli_identity  # noqa: F401  — certs_app, agentid_app
-import nativeagents.client.cli_daemon    # noqa: F401  — workspace_app + daemon commands
-import nativeagents.client.cli_packages  # noqa: F401  — install/search/update/runtimes/autostart
-import nativeagents.client.cli_legacy    # noqa: F401  — connect-legacy + account commands
-
-
-# =============================================================================
-# Root-level commands (studio, version, examples, init)
-# =============================================================================
-
-@app.command("studio", rich_help_panel="SDK")
-def studio(
-    host: str = typer.Option("localhost", "--host", "-h", help="Network host address"),
-    port: int = typer.Option(8700, "--port", "-p", help="Network port"),
-    studio_port: int = typer.Option(8050, "--studio-port", help="Studio frontend port"),
-    workspace: Optional[str] = typer.Option(None, "--workspace", "-w", help="Path to workspace directory"),
-    no_browser: bool = typer.Option(False, "--no-browser", help="Don't automatically open browser"),
-    standalone: bool = typer.Option(True, "--standalone", "-s", help="Launch studio frontend only (kept for backward compatibility)"),
-):
-    """Launch NativeAgents Studio - A beautiful web interface
-
-    By default, launches only the Studio frontend on port 8050.
-    Connect it to a running network (e.g., at localhost:8700).
-    """
-    console.print(Panel.fit(
-        "[bold blue]NativeAgents Studio[/bold blue]\n"
-        "A beautiful web interface for AI agent collaboration",
-        border_style="blue"
-    ))
-
-    args = SimpleNamespace(
-        host=host,
-        port=port,
-        studio_port=studio_port,
-        workspace=workspace,
-        no_browser=no_browser,
-        standalone=standalone,
-    )
-    studio_command(args)
+import nativeagents.client.cli_network  # noqa: F401
+import nativeagents.client.cli_agent  # noqa: F401
+import nativeagents.client.cli_identity  # noqa: F401
+import nativeagents.client.cli_daemon  # noqa: F401
+import nativeagents.client.cli_packages  # noqa: F401
+import nativeagents.client.cli_legacy  # noqa: F401
 
 
 @app.command("version", rich_help_panel="Client")
 def version():
-    """Show version information"""
+    """Show version information."""
     try:
         from nativeagents import __version__
-        console.print(Panel.fit(
-            f"[bold blue]NativeAgents[/bold blue] [green]v{__version__}[/green]\n"
-            "AI Agent Networks for Open Collaboration",
-            border_style="blue"
-        ))
+
+        console.print(
+            Panel.fit(
+                f"[bold blue]OpenAgents[/bold blue] [green]v{__version__}[/green]\n"
+                "Terminal-first local multi-agent collaboration",
+                border_style="blue",
+            )
+        )
     except ImportError:
         console.print("[yellow]Version information not available[/yellow]")
 
 
 @app.command("examples", rich_help_panel="SDK")
 def show_examples():
-    """Show usage examples"""
+    """Show usage examples."""
     examples_text = """
 [bold blue]Common Usage Examples:[/bold blue]
 
-[bold green]1. Quick Start - Start a Network:[/bold green]
-   [code]nativeagents network start[/code]
-   Opens http://localhost:8700/studio/
+[bold green]1. Start the local OpenAgents stack:[/bold green]
+   [code]node start-local.js[/code]
 
-[bold green]2. Start Studio Frontend Only:[/bold green]
-   [code]nativeagents studio[/code]
-   Connect to an existing network
+[bold green]2. Open the terminal chat client:[/bold green]
+   [code]node chat-local.js[/code]
 
-[bold green]3. Start a Network from Config:[/bold green]
+[bold green]3. Start a network from config:[/bold green]
    [code]nativeagents network start path/to/network.yaml[/code]
 
-[bold green]4. Start an Agent:[/bold green]
+[bold green]4. Start an agent from YAML:[/bold green]
    [code]nativeagents agent start path/to/agent.yaml[/code]
 
-[bold green]5. Initialize a New Workspace:[/bold green]
+[bold green]5. Initialize a new workspace directory:[/bold green]
    [code]nativeagents init my_workspace[/code]
 
-[bold cyan]For more information, visit:[/bold cyan]
-   [link]https://github.com/nativeagents-org/nativeagents[/link]
+[bold cyan]Repository:[/bold cyan]
+   [link]https://github.com/Akshatkasera/openagents[/link]
 """
-    console.print(Panel(
-        examples_text,
-        title="[bold blue]NativeAgents Examples[/bold blue]",
-        border_style="blue",
-        expand=False
-    ))
+    console.print(
+        Panel(
+            examples_text,
+            title="[bold blue]OpenAgents Examples[/bold blue]",
+            border_style="blue",
+            expand=False,
+        )
+    )
 
 
 @app.command("init", rich_help_panel="SDK")
@@ -135,7 +99,7 @@ def init_workspace_cmd(
     path: Optional[str] = typer.Argument(None, help="Workspace directory path"),
     force: bool = typer.Option(False, "--force", "-f", help="Overwrite existing workspace"),
 ):
-    """Initialize a new NativeAgents workspace"""
+    """Initialize a new OpenAgents workspace."""
     workspace_path = Path(path) if path else get_default_workspace_path()
 
     if workspace_path.exists() and not force:
@@ -152,16 +116,18 @@ def init_workspace_cmd(
         task = progress.add_task("Creating workspace...", total=None)
         try:
             config_path = initialize_workspace(workspace_path)
-            progress.update(task, description="[green]Workspace created successfully!")
-            console.print(Panel.fit(
-                f"[bold green]Workspace initialized![/bold green]\n\n"
-                f"Location: [code]{workspace_path}[/code]\n"
-                f"Config: [code]{config_path}[/code]\n\n"
-                f"[bold cyan]Next steps:[/bold cyan]\n"
-                f"1. [code]cd {workspace_path}[/code]\n"
-                f"2. [code]nativeagents studio[/code]",
-                border_style="green"
-            ))
+            progress.update(task, description="[green]Workspace created successfully![/green]")
+            console.print(
+                Panel.fit(
+                    f"[bold green]Workspace initialized![/bold green]\n\n"
+                    f"Location: [code]{workspace_path}[/code]\n"
+                    f"Config: [code]{config_path}[/code]\n\n"
+                    f"[bold cyan]Next steps:[/bold cyan]\n"
+                    f"1. [code]cd {workspace_path}[/code]\n"
+                    f"2. [code]node start-local.js[/code]",
+                    border_style="green",
+                )
+            )
         except Exception as e:
             progress.update(task, description=f"[red]Failed to create workspace: {e}[/red]")
             console.print(f"[red]Error: {e}[/red]")
@@ -170,20 +136,17 @@ def init_workspace_cmd(
 
 @app.command("list", rich_help_panel="Client")
 def list_agents_cmd():
-    """List locally installed agents and their setup status"""
+    """List locally installed agents and their setup status."""
     _show_agent_scan()
 
 
 @app.command("setup", rich_help_panel="Client")
 def setup_cmd():
-    """🖥  Interactive setup dashboard — manage agents, workspaces, and connections"""
+    """Interactive terminal dashboard for managing local agents."""
     from nativeagents.client.cli_tui import launch_tui
+
     launch_tui()
 
-
-# =============================================================================
-# Callbacks
-# =============================================================================
 
 def version_callback(value: bool):
     if value:
@@ -198,70 +161,55 @@ def verbose_callback(value: bool):
 
 
 def show_banner():
-    """Show a beautiful startup banner"""
+    """Show a startup banner."""
     banner_text = """
 [bold blue]   ___                              ___                          _       [/bold blue]
 [bold blue]  / _ \\ _ __    ___  _ __           /   \\  __ _   ___  _ __   | |_  ___ [/bold blue]
-[bold blue] | | | | '_ \\  / _ \\| '_ \\         / /\\ / / _` | / _ \\| '_ \\  | __|/ __[/bold blue]
-[bold blue] | |_| | |_) ||  __/| | | |       / /_// | (_| ||  __/| | | | | |_\\__ \\ [/bold blue]
+[bold blue] | | | | '_ \\  / _ \\| '_ \\         / /\\ / / _` | / _ \\| '_ \\  | __|/ __|[/bold blue]
+[bold blue] | |_| | |_) ||  __/| | | |       / /_// | (_| ||  __/| | | | | |_\\__ \\[/bold blue]
 [bold blue]  \\___/| .__/  \\___||_| |_|      /___,'   \\__, | \\___||_| |_|  \\__|___/[/bold blue]
 [bold blue]       |_|                              |___/                        [/bold blue]
 
-[bold cyan]AI Agent Networks for Open Collaboration[/bold cyan]
-[dim]   Create and manage distributed AI agent networks with ease[/dim]
+[bold cyan]Terminal-first local LLM collaboration[/bold cyan]
+[dim]   Run role-specialized agents locally and coordinate them from the terminal[/dim]
 """
-    console.print(Panel(
-        banner_text.strip(),
-        border_style="blue",
-        expand=False
-    ))
+    console.print(Panel(banner_text.strip(), border_style="blue", expand=False))
 
 
 @app.callback()
 def main(
     ctx: typer.Context,
     version_flag: Optional[bool] = typer.Option(
-        None, "--version", callback=version_callback, is_eager=True,
-        help="Show version and exit"
+        None, "--version", callback=version_callback, is_eager=True, help="Show version and exit"
     ),
     verbose: bool = typer.Option(
-        False, "--verbose", "-v", callback=verbose_callback,
-        help="Enable verbose output"
+        False, "--verbose", "-v", callback=verbose_callback, help="Enable verbose output"
     ),
-    log_level: str = typer.Option(
-        "INFO", "--log-level",
-        help="Set the logging level"
-    ),
-    no_banner: bool = typer.Option(
-        False, "--no-banner",
-        help="Don't show the startup banner"
-    ),
+    log_level: str = typer.Option("INFO", "--log-level", help="Set the logging level"),
+    no_banner: bool = typer.Option(False, "--no-banner", help="Don't show the startup banner"),
 ):
     """
-    [bold blue]NativeAgents[/bold blue] - AI Agent Networks for Open Collaboration
-
-    Create and manage distributed AI agent networks with ease.
+    [bold blue]OpenAgents[/bold blue] - terminal-first multi-agent workflows.
     """
     setup_logging(log_level, verbose)
 
-    # If no subcommand was provided, launch interactive TUI
     if ctx.invoked_subcommand is None:
         from nativeagents.client.cli_tui import launch_tui
+
         launch_tui()
         raise typer.Exit(0)
 
-    # Show banner for studio command
-    if not no_banner and len(sys.argv) > 1 and sys.argv[1] == 'studio':
+    if not no_banner:
         show_banner()
 
 
 def _show_agent_scan():
     """Scan machine for agents and show readiness status."""
-    from nativeagents.client.plugin_registry import registry
     from nativeagents.client.daemon import read_daemon_pid
     from nativeagents.client.daemon_config import load_config, read_status
+    from nativeagents.client.plugin_registry import registry
 
-    console.print("\n[bold blue]NativeAgents[/bold blue] — scanning for agents...\n")
+    console.print("\n[bold blue]OpenAgents[/bold blue] - scanning for agents...\n")
 
     scan = registry.scan_agents()
 
@@ -293,10 +241,10 @@ def _show_agent_scan():
     cfg = load_config()
     if cfg.agents:
         console.print(f"[dim]{len(cfg.agents)} agent(s) configured[/dim]")
-        for a in cfg.agents:
-            net_label = f"-> {a.network}" if a.network else "(local)"
-            path_label = f" [dim]{a.path}[/dim]" if a.path else ""
-            console.print(f"  [cyan]{a.name}[/cyan] ({a.type}) {net_label}{path_label}")
+        for agent in cfg.agents:
+            net_label = f"-> {agent.network}" if agent.network else "(local)"
+            path_label = f" [dim]{agent.path}[/dim]" if agent.path else ""
+            console.print(f"  [cyan]{agent.name}[/cyan] ({agent.type}) {net_label}{path_label}")
         console.print()
 
     pid = read_daemon_pid()
@@ -307,25 +255,25 @@ def _show_agent_scan():
             for name, info in status_data["agents"].items():
                 state = info.get("state", "unknown")
                 net = info.get("network", info.get("workspace", ""))
-                console.print(f"  [cyan]{name}[/cyan] — {state} {net}")
+                console.print(f"  [cyan]{name}[/cyan] - {state} {net}")
         console.print()
 
     if installed_count == 0:
         console.print("Install an agent: [bold]nativeagents install claude[/bold]")
     elif ready_count > 0 and not cfg.agents:
-        ready_names = [a["name"] for a in scan if a["ready"]]
+        ready_names = [agent["name"] for agent in scan if agent["ready"]]
         console.print(f"Create an agent:  [bold]nativeagents create {ready_names[0]}[/bold]")
     elif cfg.agents and not pid:
         console.print("Start agents:     [bold]nativeagents up[/bold]")
     elif not pid:
-        not_ready = [a for a in scan if a["installed"] and not a["ready"]]
+        not_ready = [agent for agent in scan if agent["installed"] and not agent["ready"]]
         if not_ready:
             console.print(f"Setup needed:     {not_ready[0]['message']}")
     console.print()
 
 
 def cli_main():
-    """Entry point for the CLI"""
+    """Entry point for the CLI."""
     try:
         app()
     except KeyboardInterrupt:

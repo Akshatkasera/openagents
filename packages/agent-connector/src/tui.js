@@ -79,8 +79,8 @@ function loadAgentRows(connector) {
       if (net) {
         const slug = net.slug || net.id;
         const isLocal = (net.endpoint || '').includes('localhost') || (net.endpoint || '').includes('127.0.0.1');
-        if (isLocal) workspace = `${net.endpoint}/${slug}`;
-        else workspace = `workspace.nativeagents.org/${slug}`;
+        if (net.endpoint) workspace = `${net.endpoint}/${slug}`;
+        else workspace = slug;
       } else {
         workspace = agent.network;
       }
@@ -1077,7 +1077,7 @@ function createTUI() {
       const name = net.name || net.slug || net.id;
       const slug = net.slug || net.id;
       const isLocal = (net.endpoint || '').includes('localhost') || (net.endpoint || '').includes('127.0.0.1');
-      const url = isLocal ? `${net.endpoint}/${slug}` : `https://workspace.nativeagents.org/${slug}`;
+      const url = net.endpoint ? `${net.endpoint}/${slug}` : slug;
       items.push(`  ${name.padEnd(30)} {gray-fg}${url}{/gray-fg}`);
       rowActions.push(`existing:${slug}`);
     }
@@ -1317,11 +1317,7 @@ function createTUI() {
     const slug = net.slug || net.id;
     const isLocal = (net.endpoint || '').includes('localhost') || (net.endpoint || '').includes('127.0.0.1');
     let url;
-    if (isLocal) {
-      url = `${net.endpoint}/${slug}`;
-    } else {
-      url = `https://workspace.nativeagents.org/${slug}`;
-    }
+    url = net.endpoint ? `${net.endpoint}/${slug}` : slug;
     if (net.token) url += `?token=${net.token}`;
 
     // Try opening in browser

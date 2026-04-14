@@ -1,7 +1,7 @@
 {
   "name": "@nativeagents-org/agent-launcher",
   "version": "0.2.98",
-  "description": "NativeAgents Launcher — install, configure, and run AI coding agents from your terminal",
+  "description": "Terminal-first local multi-agent runtime manager for OpenAgents",
   "main": "src/index.js",
   "bin": {
     "agn": "bin/agent-connector.js",
@@ -17,15 +17,16 @@
     "nativeagents",
     "ai",
     "agent",
-    "coding",
     "cli",
-    "launcher"
+    "local-llm",
+    "multi-agent",
+    "terminal"
   ],
-  "author": "NativeAgents",
+  "author": "OpenAgents",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nativeagents-org/nativeagents",
+    "url": "https://github.com/Akshatkasera/openagents",
     "directory": "packages/agent-connector"
   },
   "engines": {
@@ -34,7 +35,6 @@
   "files": [
     "src/",
     "bin/",
-    "icons/",
     "registry.json",
     "README.md"
   ],

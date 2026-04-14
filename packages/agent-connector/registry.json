@@ -1,8 +1,8 @@
 [
   {
     "name": "local-logic",
-    "label": "Local Logic",
-    "description": "CPU-friendly local logic agent backed by a local OpenAI-compatible model endpoint.",
+    "label": "Local Reasoner",
+    "description": "Skill-specific local reasoning agent for planning, decomposition, and routing work between other specialists.",
     "homepage": "http://127.0.0.1:11434",
     "tags": ["local", "reasoning", "workspace", "cpu"],
     "featured": true,
@@ -65,8 +65,8 @@
   },
   {
     "name": "local-review",
-    "label": "Local Review",
-    "description": "CPU-friendly local review agent for critique and refinement in multi-agent discussion.",
+    "label": "Local Reviewer",
+    "description": "Skill-specific local review agent for critique, verification, and refinement in multi-agent collaboration.",
     "homepage": "http://127.0.0.1:11434",
     "tags": ["local", "thinking", "workspace", "cpu"],
     "featured": true,
@@ -129,8 +129,8 @@
   },
   {
     "name": "local-code",
-    "label": "Local Executor",
-    "description": "CPU-friendly local executor agent for implementation-heavy collaborative discussions.",
+    "label": "Local Coder",
+    "description": "Skill-specific local coding agent for implementation-heavy collaborative work with local code models.",
     "homepage": "http://127.0.0.1:11434",
     "tags": ["local", "execution", "workspace", "cpu"],
     "featured": true,

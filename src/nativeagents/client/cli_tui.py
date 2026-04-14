@@ -1,4 +1,4 @@
-"""Interactive TUI dashboard for NativeAgents — `nativeagents` or `nativeagents setup`."""
+"""Interactive TUI dashboard for OpenAgents - `nativeagents` or `nativeagents setup`."""
 
 import asyncio
 import os
@@ -64,8 +64,6 @@ def _load_agent_rows() -> list[dict]:
             is_local = "localhost" in net.endpoint or "127.0.0.1" in net.endpoint
             if is_local:
                 workspace_display = f"{net.endpoint}/{slug}"
-            elif net.endpoint == DEFAULT_ENDPOINT or not net.endpoint:
-                workspace_display = f"workspace.nativeagents.org/{slug}"
             else:
                 workspace_display = f"{net.endpoint}/{slug}"
         elif agent.network:
@@ -513,7 +511,7 @@ class ConnectWorkspaceScreen(Screen[dict | None]):
                 if is_local:
                     url = f"{net.endpoint}/{slug}"
                 else:
-                    url = f"https://workspace.nativeagents.org/{slug}"
+                    url = f"{net.endpoint}/{slug}" if net.endpoint else slug
                 table.add_row(name_part, url)
                 self._row_actions.append(f"existing:{slug}")
 
@@ -824,9 +822,9 @@ class ConfigureAgentScreen(Screen[bool]):
 
 
 class NativeAgentsTUI(App):
-    """Interactive NativeAgents dashboard."""
+    """Interactive OpenAgents dashboard."""
 
-    TITLE = "NativeAgents"
+    TITLE = "OpenAgents"
     SUB_TITLE = "Interactive Setup"
 
     CSS = """
@@ -992,7 +990,7 @@ class NativeAgentsTUI(App):
 
     def on_mount(self) -> None:
         from nativeagents import __version__
-        self.title = f"NativeAgents v{__version__}"
+        self.title = f"OpenAgents v{__version__}"
         table = self.query_one("#agent-table", DataTable)
         table.cursor_type = "row"
         table.add_columns("Name", "Type", "Status", "Workspace")
@@ -1091,7 +1089,7 @@ class NativeAgentsTUI(App):
         if is_local:
             base = f"{net.endpoint}/{slug}"
         else:
-            base = f"https://workspace.nativeagents.org/{slug}"
+            base = f"{net.endpoint}/{slug}" if net.endpoint else slug
         if net.token:
             return f"{base}?token={net.token}"
         return base
