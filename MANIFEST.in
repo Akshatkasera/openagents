@@ -1,0 +1,7 @@
+include README.md
+include LICENSE
+recursive-include src/nativeagents/protocols */protocol_manifest.json
+recursive-include src/nativeagents/configs *.yaml
+recursive-include src/nativeagents/studio/build **/*
+recursive-include src/nativeagents/templates **/*
+recursive-include studio/build **/* 

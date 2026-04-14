@@ -1,0 +1,40 @@
+name: codex
+label: OpenAI Codex CLI
+description: OpenAI's coding agent for the terminal
+homepage: https://github.com/openai/codex
+tags: [coding, openai, cli]
+builtin: true
+
+install:
+  binary: codex
+  requires: [nodejs]
+  macos: "npm install -g @openai/codex"
+  linux: "npm install -g @openai/codex"
+  windows: "npm install -g @openai/codex"
+
+adapter:
+  module: nativeagents.adapters.codex
+  class: CodexAdapter
+
+launch:
+  args: []
+
+env_config:
+  - name: OPENAI_API_KEY
+    description: OpenAI API key
+    required: true
+    password: true
+
+check_ready:
+  env_vars: [OPENAI_API_KEY]
+  saved_env_key: OPENAI_API_KEY
+  not_ready_message: "No API key — press e to configure"
+
+resolve_env:
+  rules:
+    - from: LLM_API_KEY
+      to: OPENAI_API_KEY
+    - from: LLM_BASE_URL
+      to: OPENAI_BASE_URL
+    - from: LLM_MODEL
+      to: CODEX_MODEL

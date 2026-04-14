@@ -1,0 +1,9 @@
+<svg viewBox="0 0 24 24" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg">
+  <title>Local Review</title>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#12111f" stroke="#302649"/>
+  <path d="M10.8 6.2a5.15 5.15 0 1 1 0 10.3 5.15 5.15 0 0 1 0-10.3Z" fill="none" stroke="#f6dc8c" stroke-width="1.6"/>
+  <path d="m14.75 14.75 3.05 3.05" stroke="#fff2bf" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="m8.9 11.4 1.45 1.45 2.45-2.85" fill="none" stroke="#b98cff" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17.9" cy="6.9" r=".95" fill="#f6dc8c"/>
+  <path d="m18.8 5.5.32.78.78.32-.78.32-.32.78-.32-.78-.78-.32.78-.32.32-.78Z" fill="#fff2bf"/>
+</svg>

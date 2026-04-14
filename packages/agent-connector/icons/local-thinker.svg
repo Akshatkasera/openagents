@@ -1,0 +1,10 @@
+<svg viewBox="0 0 24 24" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg">
+  <title>Thinker</title>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#0f1220" stroke="#2b2340"/>
+  <path d="M8.15 9.4c0-2.15 1.72-3.9 3.85-3.9 2.12 0 3.85 1.75 3.85 3.9 0 1.12-.47 2.14-1.22 2.85-.56.53-.88 1.18-.93 1.88h-3.4c-.05-.7-.37-1.35-.93-1.88A3.93 3.93 0 0 1 8.15 9.4Z" fill="#f6dc8c"/>
+  <path d="M10.1 16h3.8M10.6 17.8h2.8" stroke="#fff7da" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="8" cy="15.8" r="1.1" fill="#b98cff"/>
+  <circle cx="5.9" cy="18.1" r=".85" fill="#8b5cf6"/>
+  <circle cx="17.9" cy="7" r=".95" fill="#f6dc8c"/>
+  <path d="m18.8 5.6.32.78.78.32-.78.32-.32.78-.32-.78-.78-.32.78-.32.32-.78Z" fill="#fff2bf"/>
+</svg>

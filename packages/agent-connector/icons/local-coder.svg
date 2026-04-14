@@ -1,0 +1,9 @@
+<svg viewBox="0 0 24 24" width="1em" height="1em" xmlns="http://www.w3.org/2000/svg">
+  <title>Coder</title>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="#0b1512" stroke="#1f3a30"/>
+  <rect x="5" y="6" width="14" height="12" rx="2.5" fill="#10211c" stroke="#2d5d4c"/>
+  <path d="m10 9.2-2.55 2.8L10 14.8M14 9.2l2.55 2.8L14 14.8M12.9 8.5l-1.8 7" stroke="#6ee7b7" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="7.2" cy="8.2" r=".7" fill="#f8fbff" opacity=".8"/>
+  <circle cx="9.1" cy="8.2" r=".7" fill="#f8fbff" opacity=".55"/>
+  <circle cx="11" cy="8.2" r=".7" fill="#f8fbff" opacity=".35"/>
+</svg>
